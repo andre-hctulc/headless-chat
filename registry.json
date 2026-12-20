@@ -1,0 +1,12 @@
+{
+    "$schema": "https://ui.shadcn.com/schema/registry.json",
+    "name": "react-base",
+    "homepage": "https://github.com/andre-hctulc/react-base",
+    "include": [
+        "src/lib/registry.json",
+        "src/types/registry.json",
+        "src/hooks/registry.json",
+        "src/components/registry.json",
+        "css/registry.json"
+    ]
+}

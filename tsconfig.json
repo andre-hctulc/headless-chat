@@ -5,12 +5,12 @@
         "skipLibCheck": true,
         "strict": true,
         "forceConsistentCasingInFileNames": true,
-        "esModuleInterop": true,
         "module": "es2022",
         "moduleResolution": "bundler",
         "isolatedModules": true,
         "jsx": "react-jsx",
         "verbatimModuleSyntax": true,
+        "rootDir": "src",
         "outDir": "dist",
         "declaration": true
     },

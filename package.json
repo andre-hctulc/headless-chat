@@ -4,11 +4,20 @@
     "description": "",
     "type": "module",
     "scripts": {
+        "build:registry": "./node_modules/.bin/shadcn build",
         "tc": "tsc --noEmit",
-        "tc:watch": "tsc --noEmit --watch",
+        "tc:watch": "tsc --watch --noEmit",
         "prebuild": "rm -rf dist",
-        "build": "tsc",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "build": "npm run build:ts && npm run build:registry",
+        "prepack": "npm run build",
+        "build:ts": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+        "lint": "npx eslint src",
+        "demo": "npx serve -s ./demo-build -p 3065",
+        "demo:prepare": "node --loader ts-node/esm scripts/build-comp-demos.ts",
+        "theme:css": "node scripts/build-registry-theme-css.mjs",
+        "storybook": "pnpm theme:css && storybook dev -p 6006",
+        "storybook:build": "pnpm theme:css && storybook build",
+        "storybook:tc": "tsc --noEmit"
     },
     "main": "./dist/index.js",
     "exports": {
@@ -18,8 +27,8 @@
     "author": "André Thomas",
     "license": "ISC",
     "dependencies": {
-        "@dre44/react-base": "^0.5.0",
-        "@dre44/util": "^0.12.1",
+        "@dre44/react-base": "^0.13.0",
+        "@dre44/util": "^1.0.0",
         "flowbite-react": "^0.12.17",
         "react": "^19.2.0"
     },
