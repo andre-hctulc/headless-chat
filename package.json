@@ -1,5 +1,5 @@
 {
-    "name": "@dre44/rb-chat",
+    "name": "@dre44/headless-chat",
     "version": "0.0.2",
     "description": "",
     "type": "module",
@@ -27,9 +27,7 @@
     "author": "André Thomas",
     "license": "ISC",
     "dependencies": {
-        "@dre44/react-base": "^0.13.0",
-        "@dre44/util": "^1.0.0",
-        "flowbite-react": "^0.12.17",
+        "clsx": "^2.1.1",
         "react": "^19.2.0"
     },
     "devDependencies": {

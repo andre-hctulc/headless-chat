@@ -10,3 +10,5 @@ docs
 scripts
 .env
 .turbo
+.storybook
+vite.config.ts
