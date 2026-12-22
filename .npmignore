@@ -12,3 +12,4 @@ scripts
 .turbo
 .storybook
 vite.config.ts
+jest.config.mjs

@@ -15,7 +15,11 @@ interface MessagesProps {
 
 export const Messages: FC<MessagesProps> = ({ messageProps }) => {
     const { messageProducer, messageRendererRegistry } = useChatContext();
-    const { messages } = useMessageStream(messageProducer);
+    const { messages, status, error } = useMessageStream(messageProducer);
+
+    if (status === "error") {
+        throw error instanceof Error ? error : new Error("Message producer failed", { cause: error });
+    }
 
     return (
         <>
